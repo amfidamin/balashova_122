@@ -1,0 +1,44 @@
+﻿<Page x:Class="_122_Balashova.Pages.DiagrammPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:_122_Balashova.Pages"
+      xmlns:charts="clr-namespace:System.Windows.Forms.DataVisualization.Charting;assembly=System.Windows.Forms.DataVisualization"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="DiagrammPage">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center">
+            <TextBlock Text="Пользователь:"  VerticalAlignment="Center" />
+            <ComboBox x:Name="UserFilterCmb" Margin="7,7,0,7" Width="200" Style="{StaticResource InputFieldCmb}"
+                      SelectedValue="{Binding Path=FIo}" SelectionChanged="UpdateChart" />
+            <TextBlock Text="Тип диаграммы:" Margin="10,0,0,0" VerticalAlignment="Center"/>
+            <ComboBox SelectionChanged="UpdateChart" Style="{StaticResource InputFieldCmb}"
+    Margin="7,0,0,0" x:Name="DiagTypeFilterCmb" Width="200" SelectedIndex="0">
+            </ComboBox>
+            <Grid Margin="20 0 0 0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Button Grid.Row="0" Width="100" Content="Excel"/>
+                <Button Grid.Row="1" Content="Word"/>
+            </Grid>
+        </StackPanel>
+        <WindowsFormsHost Grid.Row="1" Margin="5">
+            <charts:Chart x:Name="ChartPayments">
+                <charts:Chart.Legends>
+                    <charts:Legend>
+
+                    </charts:Legend>
+                </charts:Chart.Legends>
+            </charts:Chart>
+        </WindowsFormsHost>
+    </Grid>
+</Page>
